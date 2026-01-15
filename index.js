@@ -1,9 +1,9 @@
-import makeWASocket, {
-  useMultiFileAuthState
-} from "@whiskeysockets/baileys";
+import baileysPkg from "@whiskeysockets/baileys";
 import P from "pino";
 import qrcode from "qrcode-terminal";
 import { BOT_NAME } from "./config.js";
+
+const { default: makeWASocket, useMultiFileAuthState } = baileysPkg;
 
 async function startBot() {
   const { state, saveCreds } = await useMultiFileAuthState("./session");
@@ -17,7 +17,7 @@ async function startBot() {
     const { connection, qr } = update;
 
     if (qr) {
-      console.log("QR code eka scan karanna");
+      console.log("📱 QR code eka scan karanna");
       qrcode.generate(qr, { small: true });
     }
 
